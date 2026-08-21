@@ -15,8 +15,15 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('루트 상태 확인 메시지를 반환한다', () => {
+      // given
+      const expectedMessage = 'Hello World!';
+
+      // when
+      const result = appController.getHello();
+
+      // then
+      expect(result).toBe(expectedMessage);
     });
   });
 });

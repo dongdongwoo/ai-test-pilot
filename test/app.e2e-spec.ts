@@ -16,11 +16,16 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  it('GET / 요청에 상태 확인 응답을 반환한다', async () => {
+    // given
+    const httpServer = app.getHttpServer();
+
+    // when
+    const response = await request(httpServer).get('/');
+
+    // then
+    expect(response.status).toBe(200);
+    expect(response.text).toBe('Hello World!');
   });
 
   afterEach(async () => {
