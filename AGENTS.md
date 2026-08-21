@@ -1,4 +1,4 @@
-# <프로젝트명> Development Guide
+# AI Test Pilot Development Guide
 
 > **목적**: 누가 만들어도 — 사람이든 AI든, 팀원 누구든 — 한 사람이 짠 것 같은 코드베이스를 유지한다.
 > 개인의 속도는 각자의 프롬프트가 내고, 팀의 정합성은 이 문서가 지킨다.
@@ -14,9 +14,9 @@
 
 ## 1. 프로젝트
 
-- 서비스: <한 줄>
-- 스택: <언어/프레임워크/DB/핵심 라이브러리>
-- 모듈 지도: <src/ 하위 모듈별 한 줄 책임>
+- 서비스: AI 협업 개발 표준의 작동 방식을 검증하는 NestJS API
+- 스택: TypeScript / NestJS / PostgreSQL / TypeORM / Jest
+- 모듈 지도: `src/app.module.ts`는 루트 조립, `src/app.controller.ts`와 `src/app.service.ts`는 부트스트랩 상태 확인용
 - 명령어:
 
 ```bash
@@ -26,7 +26,7 @@ npm run lint             # CI에서 강제됨
 npm run typecheck        # CI에서 강제됨
 ```
 
-- <명령별 함정: "마이그레이션 임의 실행 금지 — Ask first" 등>
+- DB 스키마 변경과 마이그레이션 생성·실행은 임의로 하지 말고 Ask first
 - 상세 규칙: [컨벤션](.claude/rules/coding-conventions.md) · [테스트](.claude/rules/testing.md) · [보안](.claude/rules/security.md)
 
 ## 2. 구조 — 어디에 만드는가
@@ -40,15 +40,14 @@ npm run typecheck        # CI에서 강제됨
 
 같은 문제를 팀원마다 다르게 푸는 순간 정합성이 깨진다. 아래 문제들은 "우리 방식"이 정해져 있다:
 
-| 문제 | 우리 방식 |
-|---|---|
-| 금액·수량 계산 | decimal 라이브러리, 전 구간 (number 변환은 직렬화 직전만) |
-| 현재 시각 | Clock 주입 (`new Date()` 직접 호출 금지) |
-| 에러 | <베이스 예외> 상속 도메인 예외 + 에러 코드 |
-| 외부 API 호출 | adapter/client 모듈 경유 (service에서 직접 fetch 금지) |
-| 테스트 | given/when/then + fixture 팩토리 (실데이터 금지) |
-| 로그의 민감정보 | 마스킹 유틸 경유 |
-| 이관 중: <기존 X → 신규 Y> | 새 코드는 Y만. 새 X 사용은 리뷰에서 지적하고 Y를 요구 <전환 작업 없으면 이 행 삭제> |
+| 문제            | 우리 방식                                                 |
+| --------------- | --------------------------------------------------------- |
+| 금액·수량 계산  | decimal 라이브러리, 전 구간 (number 변환은 직렬화 직전만) |
+| 현재 시각       | Clock 주입 (`new Date()` 직접 호출 금지)                  |
+| 에러            | <베이스 예외> 상속 도메인 예외 + 에러 코드                |
+| 외부 API 호출   | adapter/client 모듈 경유 (service에서 직접 fetch 금지)    |
+| 테스트          | given/when/then + fixture 팩토리 (실데이터 금지)          |
+| 로그의 민감정보 | 마스킹 유틸 경유                                          |
 
 여기 없는 새로운 문제 유형을 만나면: 임의로 방식을 정하지 말고, 방식을 제안 → 승인 → 이 표에 추가. 그게 다음 사람의 "우리 방식"이 된다.
 
@@ -85,7 +84,7 @@ npm run typecheck        # CI에서 강제됨
 - 모호한 요청·분석 요청 → 계획 먼저 제시하고 승인 대기. 명확한 구현 요청 → 즉시 실행 (Ask first에 걸리면 정지)
 - MR: 로직 코드 500줄 이하 권장 (생성 파일·lockfile·테스트 제외). 초과 시 분할 우선, 불가하면 설명에 사유 한 줄
 - 부트스트랩 MR(`bootstrap` 라벨): 뼈대(툴링·CI) → 공통 레이어 → 첫 수직 슬라이스 순으로 분할. 슬라이스가 이후 전체의 패턴이 되므로 가장 꼼꼼히 리뷰
-- 커밋: conventional commits (feat: / fix: / refactor: / test: / docs:). 브랜치: <티켓 시스템>이 제안한 이름 사용
+- 커밋: conventional commits (feat: / fix: / refactor: / test: / docs:). 티켓 시스템은 아직 사용하지 않으며 브랜치는 `<type>/<short-description>` 형식 사용 (`bootstrap/`, `feat/`, `fix/` 등)
 - MR 생성 전 /mr-desc로 초안 작성. 완료 기준: lint + typecheck 통과, /review 셀프 리뷰, 신규 service 로직 테스트
 
 ## 9. Common AI Mistakes (누적)

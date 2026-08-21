@@ -15,7 +15,9 @@
 const rows = await db.query(`SELECT * FROM orders WHERE user_id = '${userId}'`);
 
 // GOOD — 파라미터 바인딩만
-const rows = await db.query('SELECT * FROM orders WHERE user_id = $1', [userId]);
+const rows = await db.query('SELECT * FROM orders WHERE user_id = $1', [
+  userId,
+]);
 ```
 
 ```typescript
@@ -32,8 +34,6 @@ logger.info('settlement done', { account: maskAccount(user.accountNumber) });
 
 ## 민감 경로 (수정 = Ask first)
 
-- src/auth/** — 인증·인가
-- src/settlement/** — 정산·원장
-- <팀 상황에 맞게 추가>
+- <Step 2에서 실제 민감 모듈 경로와 이유 확정>
 
 이 경로 수정이 필요하면 변경 계획 제시 → 명시적 승인 → 진행. 승인 없이 코드를 쓰지 않는다.
