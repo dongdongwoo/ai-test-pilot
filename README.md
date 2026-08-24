@@ -12,8 +12,17 @@ AI 협업 개발 표준이 실제 NestJS API 개발 과정에서 어떻게 작�
 
 ## 시작하기
 
+다음 환경변수를 설정합니다.
+
+- `DATABASE_HOST`
+- `DATABASE_PORT`
+- `DATABASE_USER`
+- `DATABASE_PASSWORD` (인증 방식에 따라 선택)
+- `DATABASE_NAME`
+
 ```bash
 npm ci
+npm run migration:run
 npm run dev
 ```
 

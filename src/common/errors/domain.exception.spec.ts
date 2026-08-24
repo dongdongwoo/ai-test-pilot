@@ -1,8 +1,8 @@
-import { DomainException } from './domain.exception';
+import { DomainException, DomainExceptionType } from './domain.exception';
 
 class TestDomainException extends DomainException {
   constructor(context?: Readonly<Record<string, unknown>>) {
-    super('TEST_ERROR', context);
+    super('TEST_ERROR', DomainExceptionType.InvalidInput, context);
   }
 }
 
@@ -18,6 +18,7 @@ describe('DomainException', () => {
     expect(exception).toBeInstanceOf(Error);
     expect(exception.name).toBe('TestDomainException');
     expect(exception.code).toBe('TEST_ERROR');
+    expect(exception.type).toBe(DomainExceptionType.InvalidInput);
     expect(exception.context).toEqual(context);
   });
 
