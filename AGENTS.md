@@ -16,7 +16,7 @@
 
 - 서비스: AI 협업 개발 표준의 작동 방식을 검증하는 NestJS API
 - 스택: TypeScript / NestJS / PostgreSQL / TypeORM / Jest
-- 모듈 지도: `src/app.module.ts`는 루트 조립, `src/app.controller.ts`와 `src/app.service.ts`는 부트스트랩 상태 확인용
+- 모듈 지도: `src/app.module.ts`는 루트 조립, `src/app.controller.ts`와 `src/app.service.ts`는 부트스트랩 상태 확인용, `src/common/`은 공통 기반, `test/fixtures/`는 테스트 데이터 팩토리
 - 명령어:
 
 ```bash
@@ -40,14 +40,14 @@ npm run typecheck        # CI에서 강제됨
 
 같은 문제를 팀원마다 다르게 푸는 순간 정합성이 깨진다. 아래 문제들은 "우리 방식"이 정해져 있다:
 
-| 문제            | 우리 방식                                                 |
-| --------------- | --------------------------------------------------------- |
-| 금액·수량 계산  | decimal 라이브러리, 전 구간 (number 변환은 직렬화 직전만) |
-| 현재 시각       | Clock 주입 (`new Date()` 직접 호출 금지)                  |
-| 에러            | <베이스 예외> 상속 도메인 예외 + 에러 코드                |
-| 외부 API 호출   | adapter/client 모듈 경유 (service에서 직접 fetch 금지)    |
-| 테스트          | given/when/then + fixture 팩토리 (실데이터 금지)          |
-| 로그의 민감정보 | 마스킹 유틸 경유                                          |
+| 문제            | 우리 방식                                              |
+| --------------- | ------------------------------------------------------ |
+| 금액·수량 계산  | decimal.js, 전 구간 (number 변환은 직렬화 직전만)      |
+| 현재 시각       | Clock 주입 (`new Date()` 직접 호출 금지)               |
+| 에러            | DomainException 상속 도메인 예외 + 에러 코드           |
+| 외부 API 호출   | adapter/client 모듈 경유 (service에서 직접 fetch 금지) |
+| 테스트          | given/when/then + fixture 팩토리 (실데이터 금지)       |
+| 로그의 민감정보 | 마스킹 유틸 경유                                       |
 
 여기 없는 새로운 문제 유형을 만나면: 임의로 방식을 정하지 말고, 방식을 제안 → 승인 → 이 표에 추가. 그게 다음 사람의 "우리 방식"이 된다.
 
@@ -63,7 +63,7 @@ npm run typecheck        # CI에서 강제됨
 
 - DB 스키마 변경, 마이그레이션 생성·실행
 - 의존성 추가·제거·메이저 업그레이드 (태스크가 명시적으로 요구할 때만, 그때도 제안 먼저)
-- <민감 모듈 경로와 이유: 예) src/risk/** (판정 기준), src/notification/** (외부 발송)>
+- `src/common/security/**` (민감정보 마스킹 정책)
 - 5개 파일 이상 수정 (부트스트랩 MR 면제) → 계획 먼저, 승인 후 진행
 - 패턴 표(§3)에 없는 문제의 해법 결정
 

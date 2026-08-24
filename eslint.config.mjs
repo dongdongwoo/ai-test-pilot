@@ -40,6 +40,12 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/common/clock/system-clock.ts'],
+    rules: {
+      'no-restricted-syntax': 'off',
+    },
+  },
+  {
     files: ['**/*.controller.ts'],
     rules: {
       'no-restricted-imports': [
