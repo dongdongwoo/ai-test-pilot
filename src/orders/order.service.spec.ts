@@ -6,6 +6,7 @@ import {
   orderFixture,
 } from '../../test/fixtures/order.fixture';
 import {
+  OrderErrorCode,
   OrderNotFoundException,
   OrderValueNotPositiveException,
 } from './order.exception';
@@ -56,6 +57,9 @@ describe('OrderService', () => {
 
     // then
     await expect(action).rejects.toThrow(OrderValueNotPositiveException);
+    await expect(action).rejects.toMatchObject({
+      code: OrderErrorCode.ValueNotPositive,
+    });
     expect(repository.save).not.toHaveBeenCalled();
   });
 
@@ -68,6 +72,9 @@ describe('OrderService', () => {
 
     // then
     await expect(action).rejects.toThrow(OrderValueNotPositiveException);
+    await expect(action).rejects.toMatchObject({
+      code: OrderErrorCode.ValueNotPositive,
+    });
     expect(repository.save).not.toHaveBeenCalled();
   });
 
@@ -93,5 +100,8 @@ describe('OrderService', () => {
 
     // then
     await expect(action).rejects.toThrow(OrderNotFoundException);
+    await expect(action).rejects.toMatchObject({
+      code: OrderErrorCode.NotFound,
+    });
   });
 });

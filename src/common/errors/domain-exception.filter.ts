@@ -25,6 +25,12 @@ export class DomainExceptionFilter implements ExceptionFilter {
         return HttpStatus.BAD_REQUEST;
       case DomainExceptionType.NotFound:
         return HttpStatus.NOT_FOUND;
+      default:
+        return assertNever(type);
     }
   }
+}
+
+function assertNever(value: never): never {
+  throw new TypeError(`Unsupported domain exception type: ${String(value)}`);
 }
