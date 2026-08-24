@@ -24,8 +24,13 @@ const rows = await db.query('SELECT * FROM orders WHERE user_id = $1', [
 // BAD — 로그에 원본 식별 정보
 logger.info('settlement done', { account: user.accountNumber });
 
-// GOOD — 마스킹 유틸 경유
-logger.info('settlement done', { account: maskAccount(user.accountNumber) });
+// GOOD — 공통 마스킹 유틸 경유
+logger.info('settlement done', {
+  account: mask(user.accountNumber, {
+    visiblePrefixLength: 0,
+    visibleSuffixLength: 4,
+  }),
+});
 ```
 
 - 사용자 입력은 DTO validation을 통과한 뒤에만 사용. controller에서 raw body 직접 사용 금지
@@ -34,6 +39,6 @@ logger.info('settlement done', { account: maskAccount(user.accountNumber) });
 
 ## 민감 경로 (수정 = Ask first)
 
-- <Step 2에서 실제 민감 모듈 경로와 이유 확정>
+- `src/common/security/**` — 민감정보 마스킹 정책
 
 이 경로 수정이 필요하면 변경 계획 제시 → 명시적 승인 → 진행. 승인 없이 코드를 쓰지 않는다.
